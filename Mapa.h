@@ -8,6 +8,7 @@ private:
 	array<int, 2>^ casillas;
 	int filas, columnas;
 	int tamano;
+	bool mostrar_bloqueos;
 
 	int fila_clic, columna_clic;
 	Bitmap^ imagen;
@@ -30,6 +31,7 @@ Mapa::Mapa()
 	filas = 16;
 	columnas = 32;
 	tamano = 32;
+	mostrar_bloqueos = false;
 	fila_clic = -1;
 	columna_clic = -1;
 	
@@ -61,20 +63,23 @@ void Mapa::dibujar(Graphics^ graphics)
 	graphics->PixelOffsetMode = System::Drawing::Drawing2D::PixelOffsetMode::Half;
 	graphics->DrawImage(imagen, 0, 0, columnas * tamano, filas * tamano);
 
-	SolidBrush^ rojo = gcnew SolidBrush(Color::FromArgb(90, 255, 0, 0));
-	
-	for (int f = 0; f < filas; f++)
+	if (mostrar_bloqueos)
 	{
-		for (int c = 0; c < columnas; c++)
+		SolidBrush^ rojo = gcnew SolidBrush(Color::FromArgb(90, 255, 0, 0));
+
+		for (int f = 0; f < filas; f++)
 		{
-			if (casillas[f, c] == 1)
+			for (int c = 0; c < columnas; c++)
 			{
-				graphics->FillRectangle(rojo, c * tamano, f * tamano, tamano, tamano);
+				if (casillas[f, c] == 1)
+				{
+					graphics->FillRectangle(rojo, c * tamano, f * tamano, tamano, tamano);
+				}
 			}
 		}
-	}
 
-	delete rojo;
+		delete rojo;
+	}
 
 	if (fila_clic != -1)
 	{

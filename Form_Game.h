@@ -74,7 +74,6 @@ namespace Strategy {
 			this->KeyPreview = true;
 			this->MaximizeBox = false;
 			this->Name = L"Form_Game";
-			this->RightToLeftLayout = true;
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"Eagle\'s Twilight";
 			this->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &Form_Game::Form_Game_Paint);
@@ -113,17 +112,17 @@ namespace Strategy {
 			this->Invalidate();
 		}
 
-		if (e->KeyCode == Keys::K)
-		{
-			juego->trampa_matar();
-			this->Invalidate();
-		}
+//		if (e->KeyCode == Keys::K)
+//		{
+//			juego->trampa_matar();
+//			this->Invalidate();
+//		}
 
-		if (e->KeyCode == Keys::B)
-		{
-			juego->trampa_bombardeo();
-			this->Invalidate();
-		}
+//		if (e->KeyCode == Keys::B)
+//		{
+//			juego->trampa_bombardeo();
+//			this->Invalidate();
+//		}
 	}
 	};
 }

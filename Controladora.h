@@ -837,7 +837,9 @@ void Controladora::dibujar_derrota(Graphics^ graphics)
 	graphics->DrawString(String::Format("Shifts survived: {0}", numero_turno), letra, Brushes::White, 330, 270);
 	graphics->DrawString(String::Format("SCORE: {0}", calcular_puntaje()), letra, dorado, 330, 330);
 
-	graphics->DrawString("Epilogue text goes here.", letra, Brushes::Gray, RectangleF(100, 430, 824, 150));
+	graphics->DrawString("Berlin could not be held. On May 2, 1945, General Weidling ordered his men to lay down their arms.", letra, Brushes::Gray, RectangleF(100, 400, 824, 150));
+	graphics->DrawString("Many of them were old men boys who never chose this war.", letra, Brushes::Gray, RectangleF(100, 480, 824, 150));
+	graphics->DrawString("Who pays the price of a war that cannot be won?", letra, Brushes::Gold, RectangleF(100, 550, 824, 150));
 	graphics->DrawString("Click to play again", letra, dorado, 370, 590);
 
 	delete dorado;
